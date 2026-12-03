@@ -7,6 +7,78 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class CurrencySchema extends BaseModel {
+  static $columns = ['code', 'createdAt', 'id', 'updatedAt'] as const
+  $columns = CurrencySchema.$columns
+  @column()
+  declare code: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class ExpenseItemSchema extends BaseModel {
+  static $columns = ['amount', 'createdAt', 'currencyId', 'description', 'expeneseTypeId', 'expenseReportId', 'id', 'receipt', 'updatedAt'] as const
+  $columns = ExpenseItemSchema.$columns
+  @column()
+  declare amount: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare currencyId: number | null
+  @column()
+  declare description: string
+  @column()
+  declare expeneseTypeId: number | null
+  @column()
+  declare expenseReportId: number | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare receipt: boolean | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class ExpenseReportSchema extends BaseModel {
+  static $columns = ['createdAt', 'endDate', 'homeCity', 'id', 'startDate', 'travellingTo', 'updatedAt', 'userId'] as const
+  $columns = ExpenseReportSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare endDate: DateTime | null
+  @column()
+  declare homeCity: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime()
+  declare startDate: DateTime | null
+  @column()
+  declare travellingTo: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
+export class ExpenseTypeSchema extends BaseModel {
+  static $columns = ['code', 'createdAt', 'id', 'name', 'updatedAt'] as const
+  $columns = ExpenseTypeSchema.$columns
+  @column()
+  declare code: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns
