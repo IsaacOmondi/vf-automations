@@ -5,7 +5,7 @@
 
 <button
   type="button"
-  class="iconbtn"
+  class="iconbtn vf-iconbtn"
   data-initial-theme="{{ currentTheme }}"
   x-data="themeToggle"
   x-bind:aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
@@ -16,10 +16,12 @@
     width: 16,
     height: 16,
     class: 'themetoggle__icon themetoggle__icon--sun',
+    color: '#ffffff'
   })
   @svg('lucide:moon', {
     width: 16,
     height: 16,
     class: 'themetoggle__icon themetoggle__icon--moon',
+    color: '#ffffff'
   })
 </button>

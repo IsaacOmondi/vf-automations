@@ -1,0 +1,49 @@
+@layouts.app({title: 'Create an Expense Report'})
+  <div class="form-container">
+    <div>
+      <h1>Create an Expense Report</h1>
+        <p>Share the URL and a short summary of your creation</p>
+    </div>
+    
+    <div>
+      @form({ route: 'expense-reports.store', method: 'POST' })  
+        <div>
+          @field.root({ name: 'homeCity' })
+            @!field.label({ text: 'Home City:' })
+            @!input.control({ placeholder: "The town you're operating from"})
+            @!field.error()
+          @end
+        </div>
+        
+        <div>
+          @field.root({ name: 'travellingTo' })
+            @!field.label({ text: 'Travelling To:' })
+            @!input.control({ placeholder: 'Where will the expense report be sent?' })
+            @!field.error()
+          @end
+        </div>
+        
+        <div>
+          @field.root({ name: 'startDate' })
+            @!field.label({ text: 'Start Date of Expenses' })
+            @!input.control({ placeholder: 'For which period do these expenses occur?' })
+            @!field.error()
+          @end
+        </div>
+        
+        <div>
+          @field.root({ name: 'endDate' })
+            @!field.label({ text: 'End Date of Expenses' })
+            @!input.control({ placeholder: 'For which period do these expenses end?' })
+            @!field.error()
+          @end
+        <div>
+          <button type="submit" className="button btn-submit">
+            Publish
+          </button>
+        </div>
+        </>
+      @end
+    </div>
+  </div>
+@end

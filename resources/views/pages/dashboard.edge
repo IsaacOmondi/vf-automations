@@ -1,17 +1,106 @@
 @layouts.app({ title: 'Dashboard' })
   @page()
-    <div class="empty">
-      <div class="empty__mark">
-        @svg('lucide:layout-grid', { width: 22, height: 22 })
+
+    <div class="page__header">
+      <div>
+        <h1 class="page__title">Welcome back</h1>
+        <p class="page__description">Choose a tool to get started or check recent activity</p>
       </div>
-      <h1>Your dashboard is ready</h1>
-      <p>
-        It's empty on purpose. A clean starting point with nothing to undo. Add your first route and component to begin.
-      </p>
-      <p class="mono" style="font-size: 12.5px; color: var(--subtle); margin-top: 4px;">
-        Start in
-        <span class="kbd">resources/views/pages/dashboard.edge</span>
-      </p>
+    </div>
+
+    <div class="dashboard-layout">
+      <div class="dashboard-main">
+        <div class="tools-grid">
+          {{-- Active Tool: Expense Reporter --}}
+          <a href="{{ route('expense-reports.index') }}" class="tool-card tool-card--active">
+            <div class="tool-card__icon" style="background: linear-gradient(135deg, #0069b4 0%, #004d85 100%);">
+              @svg('lucide:receipt-text', { width: 24, height: 24 })
+            </div>
+            <div class="tool-card__body">
+              <h3 class="tool-card__title">Expense Reporter</h3>
+              <p class="tool-card__desc">Track and manage expense reports with multi-currency support</p>
+            </div>
+            <div class="tool-card__footer">
+              <span class="tool-card__status">
+                <span class="dot" style="color: var(--ok);"></span>
+                Active
+              </span>
+              <span class="tool-card__arrow">
+                @svg('lucide:arrow-right', { width: 16, height: 16 })
+              </span>
+            </div>
+          </a>
+
+          {{-- Coming Soon: Collapsed --}}
+          <div class="tool-card tool-card--planned">
+            <div class="tool-card__icon-stack">
+              @svg('lucide:users', { width: 18, height: 18 })
+              @svg('lucide:calendar-check', { width: 18, height: 18 })
+              @svg('lucide:file-text', { width: 18, height: 18 })
+            </div>
+            <div class="tool-card__body">
+              <h3 class="tool-card__title">More tools in development</h3>
+              <p class="tool-card__desc">Team Directory, Time Tracker, Document Generator, Inventory Manager, and Analytics Dashboard coming soon</p>
+            </div>
+            <div class="tool-card__footer">
+              <span class="tool-card__status tool-card__status--muted">
+                5 tools planned
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="dashboard-sidebar">
+        <div class="activity-panel">
+          <div class="activity-panel__header">
+            <h2 class="activity-panel__title">Recent Activity</h2>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-item__icon" style="color: #0069b4;">
+                @svg('lucide:receipt-text', { width: 16, height: 16 })
+              </div>
+              <div class="activity-item__body">
+                <p class="activity-item__text">You accessed <strong>Expense Reporter</strong></p>
+                <time class="activity-item__time">Just now</time>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-item__icon" style="color: var(--ok);">
+                @svg('lucide:check-circle', { width: 16, height: 16 })
+              </div>
+              <div class="activity-item__body">
+                <p class="activity-item__text">System initialized successfully</p>
+                <time class="activity-item__time">Today</time>
+              </div>
+            </div>
+
+            <div class="activity-empty">
+              <p class="activity-empty__text">Your recent actions will appear here as you use the tools</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-links-panel">
+          <h3 class="quick-links-panel__title">Quick Links</h3>
+          <div class="quick-links">
+            <a href="#" class="quick-link">
+              @svg('lucide:life-buoy', { width: 16, height: 16 })
+              <span>Help & Support</span>
+            </a>
+            <a href="#" class="quick-link">
+              @svg('lucide:book-open', { width: 16, height: 16 })
+              <span>Documentation</span>
+            </a>
+            <a href="#" class="quick-link">
+              @svg('lucide:settings', { width: 16, height: 16 })
+              <span>Settings</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   @end
 @end
