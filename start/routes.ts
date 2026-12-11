@@ -27,5 +27,12 @@ router
   .group(() => {
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
+    router.get('expense-reports', [controllers.ExpenseReports, 'index']).as('expense-reports.index')
+    router
+      .get('expense-reports/create', [controllers.ExpenseReports, 'create'])
+      .as('expense-reports.create')
+    router
+      .post('expense-reports/store', [controllers.ExpenseReports, 'store'])
+      .as('expense-reports.store')
   })
   .use(middleware.auth())
